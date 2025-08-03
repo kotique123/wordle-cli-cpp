@@ -45,7 +45,7 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
 set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib)
 
 # Use SQLiteCpp and SQLite3 from vcpkg
-find_package(SQLiteCpp REQUIRED)
+find_package(SQLiteCpp CONFIG REQUIRED)
 find_package(SQLite3 REQUIRED)
 
 # === Libraries ===
@@ -58,7 +58,7 @@ target_compile_definitions(random_lib PRIVATE ${PLATFORM_DEFINE})
 # words_lib
 add_library(words_lib STATIC lib/words/words.cpp)
 target_include_directories(words_lib PUBLIC lib/words/include)
-target_link_libraries(words_lib PRIVATE SQLiteCpp SQLite::SQLite3)
+target_link_libraries(words_lib PUBLIC SQLiteCpp)
 
 # drawguess_lib
 add_library(drawguess_lib STATIC lib/drawguess/drawguess.cpp)
@@ -68,7 +68,7 @@ target_link_libraries(drawguess_lib PRIVATE words_lib)
 # === Executable ===
 
 add_executable(wordle-cli src/main.cpp)
-target_link_libraries(wordle-cli PRIVATE random_lib words_lib drawguess_lib SQLiteCpp SQLite::SQLite3)
+target_link_libraries(wordle-cli PRIVATE random_lib words_lib drawguess_lib SQLiteCpp)
 
 # Platform-specific linking
 if(WIN32)
